@@ -1,0 +1,44 @@
+{
+  "expo": {
+    "name": "MEDSCAN",
+    "slug": "medscan",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "medscan",
+    "icon": "./assets/icon.png",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "assetBundlePatterns": ["**/*", "public/**/*"],
+    "ios": {
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSCameraUsageDescription": "Allow MEDSCAN to access your camera for OCR scanning.",
+        "NSPhotoLibraryUsageDescription": "Allow MEDSCAN to access your photo library for OCR scanning."
+      }
+    },
+    "android": {
+      "permissions": [
+        "CAMERA",
+        "READ_EXTERNAL_STORAGE",
+        "WRITE_EXTERNAL_STORAGE"
+      ],
+      "package": "com.anonymous.medscan",
+      "edgeToEdgeEnabled": false
+    },
+    "plugins": [
+      "expo-router"
+    ],
+    "permissions": [
+      "camera",
+      "android.permission.READ_EXTERNAL_STORAGE",
+      "android.permission.WRITE_EXTERNAL_STORAGE"
+    ],
+    "updates": {
+      "fallbackToCacheTimeout": 0,
+      "checkAutomatically": "ON_ERROR_RECOVERY"
+    }
+  }
+}
