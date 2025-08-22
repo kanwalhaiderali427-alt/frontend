@@ -3,16 +3,20 @@ import * as Tesseract from 'tesseract.js';
 
 export const performOcr = async (imageData) => {
   try {
-    console.log('Starting Tesseract recognition with image data length:', imageData.length);
+    console.log('Starting Tesseract recognition');
+    const workerOptions = {};
+    if (typeof Platform.OS !== 'undefined' && Platform.OS === 'web') {
+      workerOptions.workerPath = '/tesseract/worker.min.js';
+      workerOptions.corePath = '/tesseract/tesseract-core.wasm.js';
+    }
     const result = await Tesseract.recognize(imageData, 'eng', {
-      logger: (m) => console.log('Tesseract Progress:', m),
-      workerPath: typeof Platform.OS !== 'undefined' && Platform.OS === 'web' ? '/tesseract/worker.min.js' : undefined,
-      corePath: typeof Platform.OS !== 'undefined' && Platform.OS === 'web' ? '/tesseract/tesseract-core.wasm.js' : undefined,
+      logger: m => console.log('Progress:', m),
+      ...workerOptions,
     });
-    console.log('Tesseract result:', result.data.text);
+    console.log('Result:', result.data.text);
     return result.data.text || null;
   } catch (e) {
     console.error('OCR error:', e);
-    throw new Error(`OCR processing failed: ${e.message}`);
+    throw new Error(`OCR failed: ${e.message}`);
   }
 };

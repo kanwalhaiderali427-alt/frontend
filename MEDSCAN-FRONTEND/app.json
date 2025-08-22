@@ -15,27 +15,17 @@
     "ios": {
       "supportsTablet": true,
       "infoPlist": {
-        "NSCameraUsageDescription": "Allow MEDSCAN to access your camera for OCR scanning.",
-        "NSPhotoLibraryUsageDescription": "Allow MEDSCAN to access your photo library for OCR scanning."
+        "NSCameraUsageDescription": "Allow camera access for OCR.",
+        "NSPhotoLibraryUsageDescription": "Allow photo library access for OCR."
       }
     },
     "android": {
-      "permissions": [
-        "CAMERA",
-        "READ_EXTERNAL_STORAGE",
-        "WRITE_EXTERNAL_STORAGE"
-      ],
+      "permissions": ["CAMERA", "READ_EXTERNAL_STORAGE", "WRITE_EXTERNAL_STORAGE"],
       "package": "com.anonymous.medscan",
       "edgeToEdgeEnabled": false
     },
-    "plugins": [
-      "expo-router"
-    ],
-    "permissions": [
-      "camera",
-      "android.permission.READ_EXTERNAL_STORAGE",
-      "android.permission.WRITE_EXTERNAL_STORAGE"
-    ],
+    "plugins": ["expo-router"],
+    "permissions": ["camera", "android.permission.READ_EXTERNAL_STORAGE", "android.permission.WRITE_EXTERNAL_STORAGE"],
     "updates": {
       "fallbackToCacheTimeout": 0,
       "checkAutomatically": "ON_ERROR_RECOVERY"
